@@ -1,0 +1,12 @@
+{
+  "name": "clair-site-e2e",
+  "private": true,
+  "description": "End-to-end checks of the landing experiments (EXP-02 and EXP-05). Not part of the deployed site.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}

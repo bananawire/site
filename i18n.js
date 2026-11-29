@@ -1,6 +1,6 @@
 (function () {
     var T = {};
-    var currentLang = localStorage.getItem("clair_lang") || "en";
+    var currentLang = localStorage.getItem("clair_lang") || "es";
 
     function t(key) {
         var parts = key.split(".");
@@ -104,6 +104,13 @@
         var dropdown = document.getElementById("langDropdown");
         return dropdown && !dropdown.hasAttribute("hidden");
     }
+
+    // Lets experiments.js re-translate after it swaps data-i18n keys for a variant.
+    window.clairI18n = {
+        apply: function () {
+            if (T[currentLang]) applyTranslations();
+        }
+    };
 
     // ─── Init ─────────────────────────────────────────────────────────────
     document.addEventListener("DOMContentLoaded", function () {
