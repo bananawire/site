@@ -230,5 +230,29 @@
         "sidebar_contact_page": "Contact Page",
         "last_updated": "Last updated: May 2026",
         "nav_label": "Legal quick links"
+    },
+    "experiments": {
+        "hero_b_title": "Dengue: your home warns you first",
+        "hero_b_lead": "It detects standing water and high humidity before breeding sites appear. Clair Niño warns you when the dengue risk in your home goes up.",
+        "hero_b_cta": "See how it warns you about dengue",
+        "method_title": "How is the risk index calculated?",
+        "method_intro": "This is how Clair Niño goes from a sensor reading to an alert with one concrete action.",
+        "method_step1_title": "1. We measure inside and outside the home",
+        "method_step1": "SHT40 measures temperature and humidity (±0.2 °C and ±1.8 % RH per its datasheet), SCD41 measures CO₂, SPS30/PMS5003 measures PM2.5 and PM10 particles, and outdoors the rain gauge and the water-level sensor record rainfall and standing water.",
+        "method_step2_title": "2. We compare with your thresholds",
+        "method_step2": "Each reading is checked against the thresholds of your space. We suggest reference values such as 15 µg/m³ of PM2.5 (WHO daily guideline) and 1000 ppm of CO₂ to ventilate. Depending on how far a threshold is exceeded, the alert is low, moderate or critical.",
+        "method_step3_title": "3. AI writes the alert",
+        "method_step3": "With your home's humidity, temperature, rainfall and water level, a language model writes a two-sentence alert with a single concrete action. It may not invent figures and always refers to the official MINSA and SENAMHI alerts. If the model does not answer within 8 seconds, you get a pre-written preventive alert.",
+        "method_step4_title": "4. What the index does not do",
+        "method_step4": "The index guides decisions inside your home. It does not replace official alerts or a medical diagnosis.",
+        "survey_question": "How much do you trust the Clair Niño risk index?",
+        "survey_scale": "From 1 (not at all) to 5 (a lot)",
+        "survey_hint": "1 = not at all · 5 = a lot. Your answer is anonymous.",
+        "survey_thanks": "Thank you for your answer!",
+        "survey_close": "Close survey",
+        "consent_label": "Privacy notice",
+        "consent_text": "We use an anonymous cookie to measure which version of this page is clearer. We do not store personal data.",
+        "consent_accept": "Accept",
+        "consent_deny": "Decline"
     }
 }

@@ -230,5 +230,29 @@
         "sidebar_contact_page": "Página de Contacto",
         "last_updated": "Última actualización: Mayo 2026",
         "nav_label": "Enlaces rápidos legales"
+    },
+    "experiments": {
+        "hero_b_title": "Dengue: tu casa te avisa antes",
+        "hero_b_lead": "Detecta agua estancada y humedad alta antes de que aparezcan los criaderos. Clair Niño te avisa cuando el riesgo de dengue sube en tu casa.",
+        "hero_b_cta": "Ver cómo te avisa del dengue",
+        "method_title": "¿Cómo se calcula el índice de riesgo?",
+        "method_intro": "Así pasa Clair Niño de una lectura del sensor a una alerta con una acción concreta.",
+        "method_step1_title": "1. Medimos dentro y fuera de la casa",
+        "method_step1": "SHT40 mide temperatura y humedad (±0,2 °C y ±1,8 % HR según su hoja de datos), SCD41 mide CO₂, SPS30/PMS5003 mide partículas PM2.5 y PM10, y en exteriores el pluviómetro y el sensor de nivel de agua registran lluvia y agua acumulada.",
+        "method_step2_title": "2. Comparamos con tus umbrales",
+        "method_step2": "Cada lectura se evalúa contra los umbrales de tu espacio. Sugerimos valores de referencia, como 15 µg/m³ de PM2.5 (guía diaria de la OMS) y 1000 ppm de CO₂ para ventilar. Según cuánto se supera el umbral, la alerta es baja, moderada o crítica.",
+        "method_step3_title": "3. La IA redacta la alerta",
+        "method_step3": "Con la humedad, la temperatura, la lluvia y el nivel de agua de tu casa, un modelo de lenguaje escribe una alerta de dos oraciones con una sola acción concreta. No puede inventar cifras y siempre remite a las alertas oficiales de MINSA y SENAMHI. Si el modelo no responde en 8 segundos, recibes una alerta preventiva ya escrita.",
+        "method_step4_title": "4. Lo que el índice no hace",
+        "method_step4": "El índice orienta decisiones dentro de tu casa. No reemplaza las alertas oficiales ni un diagnóstico médico.",
+        "survey_question": "¿Cuánto confías en el índice de riesgo de Clair Niño?",
+        "survey_scale": "De 1 (nada) a 5 (mucho)",
+        "survey_hint": "1 = nada · 5 = mucho. Tu respuesta es anónima.",
+        "survey_thanks": "¡Gracias por tu respuesta!",
+        "survey_close": "Cerrar encuesta",
+        "consent_label": "Aviso de privacidad",
+        "consent_text": "Usamos una cookie anónima para medir qué versión de esta página es más clara. No guardamos datos personales.",
+        "consent_accept": "Aceptar",
+        "consent_deny": "Rechazar"
     }
 }

@@ -369,6 +369,34 @@
                 </div>
             </section>
 
+            <!-- EXP-05 treatment: methodology of the risk index. experiments.js unhides it for variant B. -->
+            <section class="section methodology" id="metodologia" hidden aria-labelledby="metodologiaTitle">
+                <div class="container">
+                    <header class="section__header">
+                        <h2 id="metodologiaTitle" data-i18n="experiments.method_title">¿Cómo se calcula el índice de riesgo?</h2>
+                        <p data-i18n="experiments.method_intro">Así pasa Clair Niño de una lectura del sensor a una alerta con una acción concreta.</p>
+                    </header>
+                    <ol class="method-steps">
+                        <li class="method-step">
+                            <h3 data-i18n="experiments.method_step1_title">1. Medimos dentro y fuera de la casa</h3>
+                            <p data-i18n="experiments.method_step1">SHT40 mide temperatura y humedad (±0,2 °C y ±1,8 % HR según su hoja de datos), SCD41 mide CO₂, SPS30/PMS5003 mide partículas PM2.5 y PM10, y en exteriores el pluviómetro y el sensor de nivel de agua registran lluvia y agua acumulada.</p>
+                        </li>
+                        <li class="method-step">
+                            <h3 data-i18n="experiments.method_step2_title">2. Comparamos con tus umbrales</h3>
+                            <p data-i18n="experiments.method_step2">Cada lectura se evalúa contra los umbrales de tu espacio. Sugerimos valores de referencia, como 15 µg/m³ de PM2.5 (guía diaria de la OMS) y 1000 ppm de CO₂ para ventilar. Según cuánto se supera el umbral, la alerta es baja, moderada o crítica.</p>
+                        </li>
+                        <li class="method-step">
+                            <h3 data-i18n="experiments.method_step3_title">3. La IA redacta la alerta</h3>
+                            <p data-i18n="experiments.method_step3">Con la humedad, la temperatura, la lluvia y el nivel de agua de tu casa, un modelo de lenguaje escribe una alerta de dos oraciones con una sola acción concreta. No puede inventar cifras y siempre remite a las alertas oficiales de MINSA y SENAMHI. Si el modelo no responde en 8 segundos, recibes una alerta preventiva ya escrita.</p>
+                        </li>
+                        <li class="method-step">
+                            <h3 data-i18n="experiments.method_step4_title">4. Lo que el índice no hace</h3>
+                            <p data-i18n="experiments.method_step4">El índice orienta decisiones dentro de tu casa. No reemplaza las alertas oficiales ni un diagnóstico médico.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
             <!-- MUNICIPALITIES / ROADMAP: Río Piura photo (deck slide 7) -->
             <section class="section section--cta" id="municipios">
                 <div class="container cta">
@@ -462,7 +490,35 @@
                 </ul>
             </div>
         </footer>
+
+        <!-- Trust survey (M-06), asked to both EXP-05 variants after 30 s or half the page. -->
+        <aside class="trust-survey" id="trustSurvey" hidden role="dialog" aria-labelledby="trustSurveyTitle">
+            <button type="button" class="trust-survey__close" data-i18n-aria="experiments.survey_close" aria-label="Cerrar encuesta">×</button>
+            <div class="trust-survey__question">
+                <p id="trustSurveyTitle" data-i18n="experiments.survey_question">¿Cuánto confías en el índice de riesgo de Clair Niño?</p>
+                <div class="trust-survey__scale" role="group" data-i18n-aria="experiments.survey_scale" aria-label="De 1 (nada) a 5 (mucho)">
+                    <button type="button" data-score="1">1</button>
+                    <button type="button" data-score="2">2</button>
+                    <button type="button" data-score="3">3</button>
+                    <button type="button" data-score="4">4</button>
+                    <button type="button" data-score="5">5</button>
+                </div>
+                <p class="trust-survey__hint" data-i18n="experiments.survey_hint">1 = nada · 5 = mucho. Tu respuesta es anónima.</p>
+            </div>
+            <p class="trust-survey__thanks" hidden data-i18n="experiments.survey_thanks">¡Gracias por tu respuesta!</p>
+        </aside>
+
+        <!-- Consent (Ley N.° 29733): no cookie and no event until the visitor accepts. -->
+        <div class="consent-banner" id="consentBanner" hidden role="region" data-i18n-aria="experiments.consent_label" aria-label="Aviso de privacidad">
+            <p data-i18n="experiments.consent_text">Usamos una cookie anónima para medir qué versión de esta página es más clara. No guardamos datos personales.</p>
+            <div class="consent-banner__actions">
+                <button type="button" class="btn btn--outline" data-consent="denied" data-i18n="experiments.consent_deny">Rechazar</button>
+                <button type="button" class="btn btn--primary" data-consent="granted" data-i18n="experiments.consent_accept">Aceptar</button>
+            </div>
+        </div>
+
         <script src="menu.js"></script>
         <script src="i18n.js"></script>
+        <script src="experiments.js"></script>
     </body>
 </html>
