@@ -127,6 +127,21 @@
                         hacer, citando fuentes oficiales.
                     </p>
 
+                    <!-- EXP-02 treatment: total price in the first view. experiments.js unhides it for variant B. -->
+                    <div class="hero__price" id="heroPrice" hidden aria-labelledby="heroPriceTitle">
+                        <p class="hero__price-title" id="heroPriceTitle" data-i18n="experiments.price_title">Cuánto cuesta</p>
+                        <p class="hero__price-amount">
+                            <span data-i18n="experiments.price_device">Estación desde S/ 259.90</span>
+                            <small data-i18n="experiments.price_device_note">pago único</small>
+                        </p>
+                        <p class="hero__price-amount">
+                            <span data-i18n="experiments.price_premium">+ Plan Premium S/ 29.90</span>
+                            <small data-i18n="experiments.price_premium_note">al mes, para 2 o más estaciones</small>
+                        </p>
+                        <p class="hero__price-free" data-i18n="experiments.price_free">El plan Free (S/ 0 al mes) viene incluido con tu primera estación.</p>
+                        <a class="hero__price-link" href="pricing.html" data-i18n="experiments.price_link">Ver todos los precios</a>
+                    </div>
+
                     <div class="hero__cta">
                         <a class="btn btn--primary" href="#como-funciona" data-i18n="index.cta_demo">Ver la demo</a>
                         <a class="btn btn--outline" href="#kit" data-i18n="index.cta_kit">Conocer la estación</a>
@@ -369,29 +384,29 @@
                 </div>
             </section>
 
-            <!-- EXP-05 treatment: methodology of the risk index. experiments.js unhides it for variant B. -->
-            <section class="section methodology" id="metodologia" hidden aria-labelledby="metodologiaTitle">
+            <!-- EXP-05 treatment: sensor precision. experiments.js unhides it for variant B. -->
+            <section class="section methodology" id="precision" hidden aria-labelledby="precisionTitle">
                 <div class="container">
                     <header class="section__header">
-                        <h2 id="metodologiaTitle" data-i18n="experiments.method_title">¿Cómo se calcula el índice de riesgo?</h2>
-                        <p data-i18n="experiments.method_intro">Así pasa Clair Niño de una lectura del sensor a una alerta con una acción concreta.</p>
+                        <h2 id="precisionTitle" data-i18n="experiments.precision_title">¿Qué tan preciso es Clair?</h2>
+                        <p data-i18n="experiments.precision_intro">Qué mide cada sensor, con qué margen de error y cómo se convierte una lectura en una alerta.</p>
                     </header>
                     <ol class="method-steps">
                         <li class="method-step">
-                            <h3 data-i18n="experiments.method_step1_title">1. Medimos dentro y fuera de la casa</h3>
-                            <p data-i18n="experiments.method_step1">SHT40 mide temperatura y humedad (±0,2 °C y ±1,8 % HR según su hoja de datos), SCD41 mide CO₂, SPS30/PMS5003 mide partículas PM2.5 y PM10, y en exteriores el pluviómetro y el sensor de nivel de agua registran lluvia y agua acumulada.</p>
+                            <h3 data-i18n="experiments.precision_step1_title">Ficha técnica de los sensores</h3>
+                            <p data-i18n="experiments.precision_step1">Según las hojas de datos de los fabricantes: SHT40 mide temperatura con ±0,2 °C y humedad con ±1,8 % HR; SCD41 mide CO₂ con ±(40 ppm + 5 % de la lectura); SPS30 mide PM2.5 con ±10 µg/m³ hasta 100 µg/m³.</p>
                         </li>
                         <li class="method-step">
-                            <h3 data-i18n="experiments.method_step2_title">2. Comparamos con tus umbrales</h3>
-                            <p data-i18n="experiments.method_step2">Cada lectura se evalúa contra los umbrales de tu espacio. Sugerimos valores de referencia, como 15 µg/m³ de PM2.5 (guía diaria de la OMS) y 1000 ppm de CO₂ para ventilar. Según cuánto se supera el umbral, la alerta es baja, moderada o crítica.</p>
+                            <h3 data-i18n="experiments.precision_step2_title">De la lectura a la alerta</h3>
+                            <p data-i18n="experiments.precision_step2">Cada lectura se compara con los umbrales de tu espacio. Sugerimos valores de referencia, como 15 µg/m³ de PM2.5 (guía diaria de la OMS) y 1000 ppm de CO₂ para ventilar. Según cuánto se supera el umbral, la alerta es baja, moderada o crítica.</p>
                         </li>
                         <li class="method-step">
-                            <h3 data-i18n="experiments.method_step3_title">3. La IA redacta la alerta</h3>
-                            <p data-i18n="experiments.method_step3">Con la humedad, la temperatura, la lluvia y el nivel de agua de tu casa, un modelo de lenguaje escribe una alerta de dos oraciones con una sola acción concreta. No puede inventar cifras y siempre remite a las alertas oficiales de MINSA y SENAMHI. Si el modelo no responde en 8 segundos, recibes una alerta preventiva ya escrita.</p>
+                            <h3 data-i18n="experiments.precision_step3_title">Comparación con un equipo de referencia</h3>
+                            <p data-i18n="experiments.precision_step3">Estamos preparando una medición de 48 horas junto a un equipo de referencia calibrado. Publicaremos aquí la diferencia promedio y máxima.</p>
                         </li>
                         <li class="method-step">
-                            <h3 data-i18n="experiments.method_step4_title">4. Lo que el índice no hace</h3>
-                            <p data-i18n="experiments.method_step4">El índice orienta decisiones dentro de tu casa. No reemplaza las alertas oficiales ni un diagnóstico médico.</p>
+                            <h3 data-i18n="experiments.precision_step4_title">Lo que Clair no hace</h3>
+                            <p data-i18n="experiments.precision_step4">Clair orienta decisiones dentro de tu casa. No reemplaza las alertas oficiales de MINSA y SENAMHI ni un diagnóstico médico.</p>
                         </li>
                     </ol>
                 </div>
@@ -495,7 +510,7 @@
         <aside class="trust-survey" id="trustSurvey" hidden role="dialog" aria-labelledby="trustSurveyTitle">
             <button type="button" class="trust-survey__close" data-i18n-aria="experiments.survey_close" aria-label="Cerrar encuesta">×</button>
             <div class="trust-survey__question">
-                <p id="trustSurveyTitle" data-i18n="experiments.survey_question">¿Cuánto confías en el índice de riesgo de Clair Niño?</p>
+                <p id="trustSurveyTitle" data-i18n="experiments.survey_question">¿Cuánto confías en las mediciones de Clair?</p>
                 <div class="trust-survey__scale" role="group" data-i18n-aria="experiments.survey_scale" aria-label="De 1 (nada) a 5 (mucho)">
                     <button type="button" data-score="1">1</button>
                     <button type="button" data-score="2">2</button>

@@ -1,5 +1,5 @@
 /*
- * Landing experiments EXP-02 (hero framing) and EXP-05 (risk index methodology), run as a 2x2
+ * Landing experiments EXP-02 (price in the hero) and EXP-05 (sensor precision section), run as a 2x2
  * factorial design (section 8.2.4 of the report).
  *
  * - Nothing is stored and no event is sent until the visitor accepts the consent notice
@@ -107,57 +107,66 @@
     }
 
     // ── Variants on the page ──────────────────────────────────────────────
+    /** EXP-02 treatment: the hero shows the total price (Experiment Card EXP-02). */
     function applyHero(variant) {
         var hero = document.getElementById("inicio");
+        var price = document.getElementById("heroPrice");
         if (!hero) return;
         hero.setAttribute("data-exp02-variant", variant);
-        if (variant !== "B") return;
-        var title = hero.querySelector(".hero__title");
-        var lead = hero.querySelector(".hero__lead");
-        var primary = hero.querySelector(".hero__cta .btn--primary");
-        if (title) { title.setAttribute("data-i18n", "experiments.hero_b_title"); title.textContent = "Dengue: tu casa te avisa antes"; }
-        if (lead) {
-            lead.setAttribute("data-i18n", "experiments.hero_b_lead");
-            lead.textContent = "Detecta agua estancada y humedad alta antes de que aparezcan los criaderos. Clair Niño te avisa cuando el riesgo de dengue sube en tu casa.";
-        }
-        if (primary) { primary.setAttribute("data-i18n", "experiments.hero_b_cta"); primary.textContent = "Ver cómo te avisa del dengue"; }
+        if (price) price.hidden = variant !== "B";
     }
 
-    function applyMethodology(variant) {
-        var section = document.getElementById("metodologia");
+    /** EXP-05 treatment: the "¿Qué tan preciso es Clair?" section (Experiment Card EXP-05). */
+    function applyPrecision(variant) {
+        var section = document.getElementById("precision");
         if (!section) return;
         section.hidden = variant !== "B";
         document.body.setAttribute("data-exp05-variant", variant);
     }
 
-    function observeOnce(element, callback) {
+    /** Sends the event once the element has been visible for one second (EV-02, EV-04). */
+    function observeVisibleForOneSecond(element, callback) {
         if (!element || !("IntersectionObserver" in window)) return;
+        var timer = null;
         var observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-                if (entry.isIntersecting) { observer.disconnect(); callback(); }
+                if (entry.isIntersecting && timer === null) {
+                    timer = setTimeout(function () { observer.disconnect(); callback(); }, 1000);
+                } else if (!entry.isIntersecting && timer !== null) {
+                    clearTimeout(timer);
+                    timer = null;
+                }
             });
-        }, { threshold: 0.4 });
+        }, { threshold: 0.5 });
         observer.observe(element);
     }
 
+    // Event names and properties follow the tracking plan of section 8.2.8 (EV-01..EV-07).
     function wireEvents() {
-        var hero = document.getElementById("inicio");
-        observeOnce(hero, function () {
-            track("hero_framing_viewed", { experiment_id: "EXP-02", variant: state.variants["EXP-02"] });
-        });
-        document.querySelectorAll("#inicio .hero__cta a").forEach(function (link) {
+        if (state.variants["EXP-02"] === "B") {
+            observeVisibleForOneSecond(document.getElementById("heroPrice"), function () {
+                track("pricing_section_viewed", { experiment_id: "EXP-02", variant: "B", location: "hero" });
+            });
+        }
+        document.querySelectorAll('a[href="pricing.html"], a[href^="pricing.html#"]').forEach(function (link) {
             link.addEventListener("click", function () {
-                track("hero_cta_clicked", { experiment_id: "EXP-02", variant: state.variants["EXP-02"], location: "hero", target: link.getAttribute("href") });
+                track("pricing_cta_clicked", {
+                    experiment_id: "EXP-02",
+                    variant: state.variants["EXP-02"],
+                    location: link.closest("#inicio") ? "hero" : "pricing_page"
+                });
             });
         });
         document.querySelectorAll('a[href^="https://clair-ui.giks.net"]').forEach(function (link) {
             link.addEventListener("click", function () {
-                track("signup_cta_clicked", { location: link.closest("header") ? "nav" : "body" });
+                track("signup_cta_clicked", {
+                    cta_location: link.closest("header") ? "nav" : link.closest("#inicio") ? "hero" : "body"
+                });
             });
         });
         if (state.variants["EXP-05"] === "B") {
-            observeOnce(document.getElementById("metodologia"), function () {
-                track("methodology_section_viewed", { experiment_id: "EXP-05", variant: "B" });
+            observeVisibleForOneSecond(document.getElementById("precision"), function () {
+                track("precision_section_viewed", { experiment_id: "EXP-05", variant: "B" });
             });
         }
         scheduleTrustSurvey();
@@ -208,7 +217,7 @@
             loadAnalytics();
         }
         applyHero(state.variants["EXP-02"]);
-        applyMethodology(state.variants["EXP-05"]);
+        applyPrecision(state.variants["EXP-05"]);
         if (window.clairI18n) window.clairI18n.apply();
         if (state.consent) {
             EXPERIMENTS.forEach(function (id) {

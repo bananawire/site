@@ -21,20 +21,20 @@ async function eventNames(page: Page): Promise<string[]> {
   return (await events(page)).map((e) => e.event as string);
 }
 
+async function stopNavigation(page: Page): Promise<void> {
+  // Keeps the page (and its dataLayer) after clicking a link; the click listeners still run.
+  await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault(), true));
+}
+
 for (const { cell, exp02, exp05 } of CELLS) {
   test(`cell ${cell}: EXP-02 ${exp02} × EXP-05 ${exp05} renders its variants and sends its events`, async ({ page }) => {
     await grantConsent(page);
     await page.goto(`/?exp02=${exp02}&exp05=${exp05}`);
 
-    const title = page.locator('#inicio .hero__title');
-    if (exp02 === 'B') {
-      await expect(title).toHaveText('Dengue: tu casa te avisa antes');
-    } else {
-      await expect(title).toHaveText('Tu casa te avisa antes que El Niño');
-    }
-    await expect(page.locator('#metodologia')).toBeVisible({ visible: exp05 === 'B' });
+    await expect(page.locator('#heroPrice')).toBeVisible({ visible: exp02 === 'B' });
+    await expect(page.locator('#precision')).toBeVisible({ visible: exp05 === 'B' });
+    await expect(page.locator('#inicio .hero__title')).toHaveText('Tu casa te avisa antes que El Niño');
 
-    await expect.poll(() => eventNames(page)).toContain('hero_framing_viewed');
     const exposures = (await events(page)).filter((e) => e.event === 'experiment_exposure');
     expect(exposures.map((e) => [e.experiment_id, e.variant])).toEqual([
       ['EXP-02', exp02],
@@ -42,18 +42,34 @@ for (const { cell, exp02, exp05 } of CELLS) {
     ]);
     expect(exposures.every((e) => e.forced === true && typeof e.anonymous_id === 'string')).toBe(true);
 
-    await page.locator('#inicio .hero__cta a').first().click();
-    const cta = (await events(page)).find((e) => e.event === 'hero_cta_clicked');
-    expect(cta).toMatchObject({ experiment_id: 'EXP-02', variant: exp02, location: 'hero' });
+    if (exp02 === 'B') {
+      await page.locator('#heroPrice').scrollIntoViewIfNeeded();
+      await expect.poll(() => eventNames(page), { timeout: 5_000 }).toContain('pricing_section_viewed');
+      await stopNavigation(page);
+      await page.locator('#heroPrice .hero__price-link').click();
+      expect((await events(page)).find((e) => e.event === 'pricing_cta_clicked'))
+        .toMatchObject({ experiment_id: 'EXP-02', variant: 'B', location: 'hero' });
+    } else {
+      await page.waitForTimeout(1_500);
+      expect(await eventNames(page)).not.toContain('pricing_section_viewed');
+    }
 
     if (exp05 === 'B') {
-      await page.locator('#metodologia').scrollIntoViewIfNeeded();
-      await expect.poll(() => eventNames(page)).toContain('methodology_section_viewed');
+      await page.locator('#precision').scrollIntoViewIfNeeded();
+      await expect.poll(() => eventNames(page), { timeout: 5_000 }).toContain('precision_section_viewed');
     } else {
-      expect(await eventNames(page)).not.toContain('methodology_section_viewed');
+      expect(await eventNames(page)).not.toContain('precision_section_viewed');
     }
   });
 }
+
+test('the sign-up links send signup_cta_clicked with their location', async ({ page }) => {
+  await grantConsent(page);
+  await page.goto('/?exp02=A&exp05=A');
+  await stopNavigation(page);
+  await page.locator('header a[href^="https://clair-ui.giks.net"]').first().click();
+  expect((await events(page)).find((e) => e.event === 'signup_cta_clicked')).toMatchObject({ cta_location: 'nav' });
+});
 
 test('the trust survey appears at half the page and records the score', async ({ page }) => {
   await grantConsent(page);
@@ -75,8 +91,8 @@ test('without consent the visitor sees the control, gets no cookie and sends no 
   await page.goto('/?exp02=B&exp05=B');
 
   await expect(page.locator('#consentBanner')).toBeVisible();
-  await expect(page.locator('#inicio .hero__title')).toHaveText('Tu casa te avisa antes que El Niño');
-  await expect(page.locator('#metodologia')).toBeHidden();
+  await expect(page.locator('#heroPrice')).toBeHidden();
+  await expect(page.locator('#precision')).toBeHidden();
   await page.locator('#inicio .hero__cta a').first().click();
 
   expect(await events(page)).toEqual([]);
