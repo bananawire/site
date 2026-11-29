@@ -105,6 +105,13 @@
         return dropdown && !dropdown.hasAttribute("hidden");
     }
 
+    // Lets experiments.js re-translate after it swaps data-i18n keys for a variant.
+    window.clairI18n = {
+        apply: function () {
+            if (T[currentLang]) applyTranslations();
+        }
+    };
+
     // ─── Init ─────────────────────────────────────────────────────────────
     document.addEventListener("DOMContentLoaded", function () {
         injectDropdown();
