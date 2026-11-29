@@ -230,5 +230,33 @@
         "sidebar_contact_page": "Contact Page",
         "last_updated": "Last updated: May 2026",
         "nav_label": "Legal quick links"
+    },
+    "experiments": {
+        "price_title": "What it costs",
+        "price_device": "Station from S/ 259.90",
+        "price_device_note": "one-time payment",
+        "price_premium": "+ Premium plan S/ 29.90",
+        "price_premium_note": "per month, for 2 or more stations",
+        "price_free": "The Free plan (S/ 0 per month) comes with your first station.",
+        "price_link": "See all prices",
+        "precision_title": "How accurate is Clair?",
+        "precision_intro": "What each sensor measures, its margin of error and how a reading becomes an alert.",
+        "precision_step1_title": "Sensor datasheet",
+        "precision_step1": "Per the manufacturers' datasheets: SHT40 measures temperature within ±0.2 °C and humidity within ±1.8 % RH; SCD41 measures CO₂ within ±(40 ppm + 5 % of reading); SPS30 measures PM2.5 within ±10 µg/m³ up to 100 µg/m³.",
+        "precision_step2_title": "From reading to alert",
+        "precision_step2": "Each reading is compared with the thresholds of your space. We suggest reference values such as 15 µg/m³ of PM2.5 (WHO daily guideline) and 1000 ppm of CO₂ to ventilate. Depending on how far a threshold is exceeded, the alert is low, moderate or critical.",
+        "precision_step3_title": "Comparison with a reference instrument",
+        "precision_step3": "We are preparing a 48-hour measurement next to a calibrated reference instrument. We will publish the average and maximum difference here.",
+        "precision_step4_title": "What Clair does not do",
+        "precision_step4": "Clair guides decisions inside your home. It does not replace official MINSA and SENAMHI alerts or a medical diagnosis.",
+        "survey_question": "How much do you trust Clair's measurements?",
+        "survey_scale": "From 1 (not at all) to 5 (a lot)",
+        "survey_hint": "1 = not at all · 5 = a lot. Your answer is anonymous.",
+        "survey_thanks": "Thank you for your answer!",
+        "survey_close": "Close survey",
+        "consent_label": "Privacy notice",
+        "consent_text": "We use an anonymous cookie to measure which version of this page is clearer. We do not store personal data.",
+        "consent_accept": "Accept",
+        "consent_deny": "Decline"
     }
 }

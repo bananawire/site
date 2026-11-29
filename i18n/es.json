@@ -230,5 +230,33 @@
         "sidebar_contact_page": "Página de Contacto",
         "last_updated": "Última actualización: Mayo 2026",
         "nav_label": "Enlaces rápidos legales"
+    },
+    "experiments": {
+        "price_title": "Cuánto cuesta",
+        "price_device": "Estación desde S/ 259.90",
+        "price_device_note": "pago único",
+        "price_premium": "+ Plan Premium S/ 29.90",
+        "price_premium_note": "al mes, para 2 o más estaciones",
+        "price_free": "El plan Free (S/ 0 al mes) viene incluido con tu primera estación.",
+        "price_link": "Ver todos los precios",
+        "precision_title": "¿Qué tan preciso es Clair?",
+        "precision_intro": "Qué mide cada sensor, con qué margen de error y cómo se convierte una lectura en una alerta.",
+        "precision_step1_title": "Ficha técnica de los sensores",
+        "precision_step1": "Según las hojas de datos de los fabricantes: SHT40 mide temperatura con ±0,2 °C y humedad con ±1,8 % HR; SCD41 mide CO₂ con ±(40 ppm + 5 % de la lectura); SPS30 mide PM2.5 con ±10 µg/m³ hasta 100 µg/m³.",
+        "precision_step2_title": "De la lectura a la alerta",
+        "precision_step2": "Cada lectura se compara con los umbrales de tu espacio. Sugerimos valores de referencia, como 15 µg/m³ de PM2.5 (guía diaria de la OMS) y 1000 ppm de CO₂ para ventilar. Según cuánto se supera el umbral, la alerta es baja, moderada o crítica.",
+        "precision_step3_title": "Comparación con un equipo de referencia",
+        "precision_step3": "Estamos preparando una medición de 48 horas junto a un equipo de referencia calibrado. Publicaremos aquí la diferencia promedio y máxima.",
+        "precision_step4_title": "Lo que Clair no hace",
+        "precision_step4": "Clair orienta decisiones dentro de tu casa. No reemplaza las alertas oficiales de MINSA y SENAMHI ni un diagnóstico médico.",
+        "survey_question": "¿Cuánto confías en las mediciones de Clair?",
+        "survey_scale": "De 1 (nada) a 5 (mucho)",
+        "survey_hint": "1 = nada · 5 = mucho. Tu respuesta es anónima.",
+        "survey_thanks": "¡Gracias por tu respuesta!",
+        "survey_close": "Cerrar encuesta",
+        "consent_label": "Aviso de privacidad",
+        "consent_text": "Usamos una cookie anónima para medir qué versión de esta página es más clara. No guardamos datos personales.",
+        "consent_accept": "Aceptar",
+        "consent_deny": "Rechazar"
     }
 }
